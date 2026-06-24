@@ -32,7 +32,8 @@
         @media (max-width: 767.98px) {
             .main-content-area {
                 margin-left: 0;
-                padding: 25px 15px; /* Padding lebih ramping agar pas di layar HP */
+                padding: 25px 15px;
+                /* Padding lebih ramping agar pas di layar HP */
             }
         }
 
@@ -89,7 +90,9 @@
                 <span class="badge bg-white text-primary me-2 shadow-sm">HTML</span>
                 <span class="text-white">Tutorial</span>
             </a>
-            <button class="navbar-toggler d-md-none collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sidebarMenu" aria-controls="sidebarMenu" aria-expanded="false" aria-label="Toggle navigation">
+            <button class="navbar-toggler d-md-none collapsed" type="button" data-bs-toggle="collapse"
+                data-bs-target="#sidebarMenu" aria-controls="sidebarMenu" aria-expanded="false"
+                aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
         </div>
@@ -116,24 +119,39 @@
                         <li class="nav-item"><a class="nav-link" href="forms.html">HTML Forms</a></li>
                         <li class="nav-item"><a class="nav-link" href="multimedia.html">HTML Multimedia</a></li>
                     </ul>
+
+                    <h6 class="sidebar-heading px-4 mb-3 text-uppercase fw-bold text-warning"
+                        style="font-size: 11px; letter-spacing: 1px;">
+                        🎯 Evaluasi Akhir
+                    </h6>
+                    <ul class="nav flex-column mb-4">
+                        <li class="nav-item">
+                            <a class="nav-link active-quiz" href="quiz.html">Ujian Kuis Total</a>
+                        </li>
+                    </ul>
                 </div>
             </nav>
 
             <main class="col-md-10 main-content-area">
 
-                <h1 class="fw-extrabold text-dark mb-2" style="font-weight: 800; font-size: calc(1.375rem + 1.5vw);">HTML Links (Hyperlinks)</h1>
+                <h1 class="fw-extrabold text-dark mb-2" style="font-weight: 800; font-size: calc(1.375rem + 1.5vw);">
+                    HTML Links (Hyperlinks)</h1>
                 <p class="fs-5 text-secondary">Menghubungkan antar halaman web menggunakan Anchor Tag.</p>
                 <hr class="my-4" style="border-top: 2px solid #e0e0e0;">
 
                 <div class="row g-4 mb-5">
                     <div class="col-md-7">
                         <h3 class="fw-bold text-secondary mb-3">Tag & Atribut Utama</h3>
-                        <p>Di dalam HTML, sebuah tautan dibuat menggunakan tag <code>&lt;a&gt;</code> (singkatan dari *anchor*). Teks yang berada di antara tag pembuka dan penutup kodenya akan berubah menjadi teks yang dapat diklik.</p>
+                        <p>Di dalam HTML, sebuah tautan dibuat menggunakan tag <code>&lt;a&gt;</code> (singkatan dari
+                            *anchor*). Teks yang berada di antara tag pembuka dan penutup kodenya akan berubah menjadi
+                            teks yang dapat diklik.</p>
 
                         <h5 class="fw-bold mt-4">Atribut Penting pada Link:</h5>
                         <ul>
-                            <li><strong><code>href</code></strong>: Menentukan alamat tujuan (*URL*) link tersebut. Tanpa ini, link tidak akan mengarah ke mana-mana.</li>
-                            <li><strong><code>target="_blank"</code></strong>: Atribut opsional untuk membuat link tersebut terbuka di **tab baru** browser, sehingga halaman web kita tidak tertutup.</li>
+                            <li><strong><code>href</code></strong>: Menentukan alamat tujuan (*URL*) link tersebut.
+                                Tanpa ini, link tidak akan mengarah ke mana-mana.</li>
+                            <li><strong><code>target="_blank"</code></strong>: Atribut opsional untuk membuat link
+                                tersebut terbuka di **tab baru** browser, sehingga halaman web kita tidak tertutup.</li>
                         </ul>
                     </div>
 
@@ -154,26 +172,32 @@
                 <div class="card border-0 shadow rounded-4 mb-5" style="border-top: 5px solid #ff007f !important;">
                     <div class="card-body p-4">
                         <div class="d-flex align-items-center mb-3">
-                            <span class="badge bg-warning text-dark px-3 py-2 me-2 fw-bold rounded-pill shadow-sm">🎯 TANTANGAN KUIS</span>
+                            <span class="badge bg-warning text-dark px-3 py-2 me-2 fw-bold rounded-pill shadow-sm">🎯
+                                TANTANGAN KUIS</span>
                         </div>
-                        <h5 class="fw-bold text-dark mb-4">Atribut apakah yang wajib ditambahkan pada tag &lt;a&gt; untuk menentukan alamat URL tujuan dari link tersebut?</h5>
+                        <h5 class="fw-bold text-dark mb-4">Atribut apakah yang wajib ditambahkan pada tag &lt;a&gt;
+                            untuk menentukan alamat URL tujuan dari link tersebut?</h5>
 
                         <div class="d-flex flex-column gap-3 mb-4">
                             <label class="quiz-option d-flex align-items-center shadow-sm">
-                                <input class="form-check-input me-3 flex-shrink-0" type="radio" name="quiz5" id="opsiLinkA" value="salah">
+                                <input class="form-check-input me-3 flex-shrink-0" type="radio" name="quiz5"
+                                    id="opsiLinkA" value="salah">
                                 <span>link="..."</span>
                             </label>
                             <label class="quiz-option d-flex align-items-center shadow-sm">
-                                <input class="form-check-input me-3 flex-shrink-0" type="radio" name="quiz5" id="opsiLinkB" value="benar">
+                                <input class="form-check-input me-3 flex-shrink-0" type="radio" name="quiz5"
+                                    id="opsiLinkB" value="benar">
                                 <span>href="..."</span>
                             </label>
                             <label class="quiz-option d-flex align-items-center shadow-sm">
-                                <input class="form-check-input me-3 flex-shrink-0" type="radio" name="quiz5" id="opsiLinkC" value="salah">
+                                <input class="form-check-input me-3 flex-shrink-0" type="radio" name="quiz5"
+                                    id="opsiLinkC" value="salah">
                                 <span>src="..."</span>
                             </label>
                         </div>
 
-                        <button class="btn text-white w-100 w-md-auto px-5 py-2 fw-bold rounded-pill shadow" style="background: linear-gradient(45deg, #7b2cbf, #9d4edd);" onclick="cekJawabanLinks()">
+                        <button class="btn text-white w-100 w-md-auto px-5 py-2 fw-bold rounded-pill shadow"
+                            style="background: linear-gradient(45deg, #7b2cbf, #9d4edd);" onclick="cekJawabanLinks()">
                             Kirim Jawaban 🚀
                         </button>
 
@@ -181,9 +205,12 @@
                     </div>
                 </div>
 
-                <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-3 pt-4 border-top">
-                    <a href="formatting.html" class="btn btn-outline-secondary w-100 w-sm-auto px-4 rounded-pill">&laquo; Previous</a>
-                    <a href="images.html" class="btn btn-primary w-100 w-sm-auto px-5 py-2 rounded-pill shadow">Next Materi &raquo;</a>
+                <div
+                    class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-3 pt-4 border-top">
+                    <a href="formatting.html"
+                        class="btn btn-outline-secondary w-100 w-sm-auto px-4 rounded-pill">&laquo; Previous</a>
+                    <a href="images.html" class="btn btn-primary w-100 w-sm-auto px-5 py-2 rounded-pill shadow">Next
+                        Materi &raquo;</a>
                 </div>
             </main>
 

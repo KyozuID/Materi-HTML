@@ -32,7 +32,8 @@
         @media (max-width: 767.98px) {
             .main-content-area {
                 margin-left: 0;
-                padding: 25px 15px; /* Padding lebih ramping agar teks tidak terlalu mepet */
+                padding: 25px 15px;
+                /* Padding lebih ramping agar teks tidak terlalu mepet */
             }
         }
 
@@ -89,7 +90,9 @@
                 <span class="badge bg-white text-primary me-2 shadow-sm">HTML</span>
                 <span class="text-white">Tutorial</span>
             </a>
-            <button class="navbar-toggler d-md-none collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sidebarMenu" aria-controls="sidebarMenu" aria-expanded="false" aria-label="Toggle navigation">
+            <button class="navbar-toggler d-md-none collapsed" type="button" data-bs-toggle="collapse"
+                data-bs-target="#sidebarMenu" aria-controls="sidebarMenu" aria-expanded="false"
+                aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
         </div>
@@ -116,12 +119,23 @@
                         <li class="nav-item"><a class="nav-link" href="forms.html">HTML Forms</a></li>
                         <li class="nav-item"><a class="nav-link" href="multimedia.html">HTML Multimedia</a></li>
                     </ul>
+
+                    <h6 class="sidebar-heading px-4 mb-3 text-uppercase fw-bold text-warning"
+                        style="font-size: 11px; letter-spacing: 1px;">
+                        🎯 Evaluasi Akhir
+                    </h6>
+                    <ul class="nav flex-column mb-4">
+                        <li class="nav-item">
+                            <a class="nav-link active-quiz" href="quiz.html">Ujian Kuis Total</a>
+                        </li>
+                    </ul>
                 </div>
             </nav>
 
             <main class="col-md-10 main-content-area">
 
-                <h1 class="fw-extrabold text-dark mb-2" style="font-weight: 800; font-size: calc(1.375rem + 1.5vw);">HTML Atribut</h1>
+                <h1 class="fw-extrabold text-dark mb-2" style="font-weight: 800; font-size: calc(1.375rem + 1.5vw);">
+                    HTML Atribut</h1>
                 <p class="fs-5 text-secondary">Memberikan informasi dan instruksi tambahan pada elemen HTML.</p>
                 <hr class="my-4" style="border-top: 2px solid #e0e0e0;">
 
@@ -132,11 +146,13 @@
                             <li>Semua elemen HTML dapat memiliki <strong>atribut</strong>.</li>
                             <li>Atribut menyediakan informasi tambahan tentang elemen tersebut.</li>
                             <li>Atribut selalu ditentukan di dalam <strong>tag pembuka</strong>.</li>
-                            <li>Atribut biasanya datang dalam pasangan nama/nilai seperti: <code>nama="nilai"</code>.</li>
+                            <li>Atribut biasanya datang dalam pasangan nama/nilai seperti: <code>nama="nilai"</code>.
+                            </li>
                         </ul>
 
                         <h5 class="fw-bold mt-4">Contoh Atribut Populer:</h5>
-                        <p>Atribut <code>href</code> pada tag <code>&lt;a&gt;</code> menentukan URL halaman yang dituju oleh tautan tersebut.</p>
+                        <p>Atribut <code>href</code> pada tag <code>&lt;a&gt;</code> menentukan URL halaman yang dituju
+                            oleh tautan tersebut.</p>
                     </div>
 
                     <div class="col-md-5">
@@ -145,7 +161,8 @@
                             <pre class="mb-0 text-wrap" style="font-size: 14px; color: #a8ffb2;"><code>&lt;a href="https://google.com"&gt;
    Kunjungi Google
 &lt;/a&gt;</code></pre>
-                            <small class="text-white d-block mt-3">Keterangan: <code>href</code> adalah nama atribut, dan URL di dalamnya adalah nilainya.</small>
+                            <small class="text-white d-block mt-3">Keterangan: <code>href</code> adalah nama atribut,
+                                dan URL di dalamnya adalah nilainya.</small>
                         </div>
                     </div>
                 </div>
@@ -153,26 +170,32 @@
                 <div class="card border-0 shadow rounded-4 mb-5" style="border-top: 5px solid #ff007f !important;">
                     <div class="card-body p-4">
                         <div class="d-flex align-items-center mb-3">
-                            <span class="badge bg-warning text-dark px-3 py-2 me-2 fw-bold rounded-pill shadow-sm">🎯 TANTANGAN KUIS</span>
+                            <span class="badge bg-warning text-dark px-3 py-2 me-2 fw-bold rounded-pill shadow-sm">🎯
+                                TANTANGAN KUIS</span>
                         </div>
-                        <h5 class="fw-bold text-dark mb-4">Di manakah posisi yang benar untuk meletakkan atribut pada elemen HTML?</h5>
+                        <h5 class="fw-bold text-dark mb-4">Di manakah posisi yang benar untuk meletakkan atribut pada
+                            elemen HTML?</h5>
 
                         <div class="d-flex flex-column gap-3 mb-4">
                             <label class="quiz-option d-flex align-items-center shadow-sm">
-                                <input class="form-check-input me-3 flex-shrink-0" type="radio" name="quiz3" id="opsiAtributA" value="salah">
+                                <input class="form-check-input me-3 flex-shrink-0" type="radio" name="quiz3"
+                                    id="opsiAtributA" value="salah">
                                 <span>Di dalam tag penutup</span>
                             </label>
                             <label class="quiz-option d-flex align-items-center shadow-sm">
-                                <input class="form-check-input me-3 flex-shrink-0" type="radio" name="quiz3" id="opsiAtributB" value="benar">
+                                <input class="form-check-input me-3 flex-shrink-0" type="radio" name="quiz3"
+                                    id="opsiAtributB" value="benar">
                                 <span>Di dalam tag pembuka</span>
                             </label>
                             <label class="quiz-option d-flex align-items-center shadow-sm">
-                                <input class="form-check-input me-3 flex-shrink-0" type="radio" name="quiz3" id="opsiAtributC" value="salah">
+                                <input class="form-check-input me-3 flex-shrink-0" type="radio" name="quiz3"
+                                    id="opsiAtributC" value="salah">
                                 <span>Boleh di mana saja secara bebas</span>
                             </label>
                         </div>
 
-                        <button class="btn text-white w-100 w-md-auto px-5 py-2 fw-bold rounded-pill shadow" style="background: linear-gradient(45deg, #7b2cbf, #9d4edd);" onclick="cekJawabanAtribut()">
+                        <button class="btn text-white w-100 w-md-auto px-5 py-2 fw-bold rounded-pill shadow"
+                            style="background: linear-gradient(45deg, #7b2cbf, #9d4edd);" onclick="cekJawabanAtribut()">
                             Kirim Jawaban 🚀
                         </button>
 
@@ -180,9 +203,12 @@
                     </div>
                 </div>
 
-                <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-3 pt-4 border-top">
-                    <a href="tag.html" class="btn btn-outline-secondary w-100 w-sm-auto px-4 rounded-pill">&laquo; Previous</a>
-                    <a href="formatting.html" class="btn btn-primary w-100 w-sm-auto px-5 py-2 rounded-pill shadow">Next Materi &raquo;</a>
+                <div
+                    class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-3 pt-4 border-top">
+                    <a href="tag.html" class="btn btn-outline-secondary w-100 w-sm-auto px-4 rounded-pill">&laquo;
+                        Previous</a>
+                    <a href="formatting.html" class="btn btn-primary w-100 w-sm-auto px-5 py-2 rounded-pill shadow">Next
+                        Materi &raquo;</a>
                 </div>
             </main>
 

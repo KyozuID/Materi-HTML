@@ -32,7 +32,8 @@
         @media (max-width: 767.98px) {
             .main-content-area {
                 margin-left: 0;
-                padding: 25px 15px; /* Padding lebih ramping agar pas di layar HP */
+                padding: 25px 15px;
+                /* Padding lebih ramping agar pas di layar HP */
             }
         }
 
@@ -89,7 +90,9 @@
                 <span class="badge bg-white text-primary me-2 shadow-sm">HTML</span>
                 <span class="text-white">Tutorial</span>
             </a>
-            <button class="navbar-toggler d-md-none collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sidebarMenu" aria-controls="sidebarMenu" aria-expanded="false" aria-label="Toggle navigation">
+            <button class="navbar-toggler d-md-none collapsed" type="button" data-bs-toggle="collapse"
+                data-bs-target="#sidebarMenu" aria-controls="sidebarMenu" aria-expanded="false"
+                aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
         </div>
@@ -116,31 +119,46 @@
                         <li class="nav-item"><a class="nav-link" href="forms.html">HTML Forms</a></li>
                         <li class="nav-item"><a class="nav-link" href="multimedia.html">HTML Multimedia</a></li>
                     </ul>
+
+                    <h6 class="sidebar-heading px-4 mb-3 text-uppercase fw-bold text-warning"
+                        style="font-size: 11px; letter-spacing: 1px;">
+                        🎯 Evaluasi Akhir
+                    </h6>
+                    <ul class="nav flex-column mb-4">
+                        <li class="nav-item">
+                            <a class="nav-link active-quiz" href="quiz.html">Ujian Kuis Total</a>
+                        </li>
+                    </ul>
                 </div>
             </nav>
 
             <main class="col-md-10 main-content-area">
 
-                <h1 class="fw-extrabold text-dark mb-2" style="font-weight: 800; font-size: calc(1.375rem + 1.5vw);">HTML Lists</h1>
+                <h1 class="fw-extrabold text-dark mb-2" style="font-weight: 800; font-size: calc(1.375rem + 1.5vw);">
+                    HTML Lists</h1>
                 <p class="fs-5 text-secondary">Membuat daftar poin terurut maupun tidak terurut dalam halaman web.</p>
                 <hr class="my-4" style="border-top: 2px solid #e0e0e0;">
 
                 <div class="row g-4 mb-5">
                     <div class="col-md-7">
                         <h3 class="fw-bold text-secondary mb-3">Jenis List di HTML</h3>
-                        <p>Daftar atau list digunakan untuk mengelompokkan sekumpulan item terkait. Ada 2 jenis utama list yang paling sering digunakan:</p>
+                        <p>Daftar atau list digunakan untuk mengelompokkan sekumpulan item terkait. Ada 2 jenis utama
+                            list yang paling sering digunakan:</p>
 
                         <ul>
-                            <li><strong>Unordered List (<code>&lt;ul&gt;</code>)</strong>: Daftar yang tidak mementingkan urutan, ditandai dengan poin bulat (bullet).</li>
-                            <li><strong>Ordered List (<code>&lt;ol&gt;</code>)</strong>: Daftar terurut yang menggunakan penomoran (angka atau huruf).</li>
+                            <li><strong>Unordered List (<code>&lt;ul&gt;</code>)</strong>: Daftar yang tidak
+                                mementingkan urutan, ditandai dengan poin bulat (bullet).</li>
+                            <li><strong>Ordered List (<code>&lt;ol&gt;</code>)</strong>: Daftar terurut yang menggunakan
+                                penomoran (angka atau huruf).</li>
                         </ul>
-                        <p class="small text-muted mt-2">Catatan: Setiap item di dalam daftar wajib dibungkus dengan tag <code>&lt;li&gt;</code> (List Item).</p>
+                        <p class="small text-muted mt-2">Catatan: Setiap item di dalam daftar wajib dibungkus dengan tag
+                            <code>&lt;li&gt;</code> (List Item).</p>
                     </div>
 
                     <div class="col-md-5">
                         <div class="card border-0 shadow-sm rounded-4 bg-dark text-light p-4 h-100">
                             <h5 class="text-warning fw-bold mb-3">💻 Contoh Penulisan Kode</h5>
-<pre class="mb-0 text-wrap" style="font-size: 14px; color: #a8ffb2;"><code>&lt;ol&gt;
+                            <pre class="mb-0 text-wrap" style="font-size: 14px; color: #a8ffb2;"><code>&lt;ol&gt;
   &lt;li&gt;Langkah Pertama&lt;/li&gt;
   &lt;li&gt;Langkah Kedua&lt;/li&gt;
 &lt;/ol&gt;</code></pre>
@@ -151,26 +169,32 @@
                 <div class="card border-0 shadow rounded-4 mb-5" style="border-top: 5px solid #ff007f !important;">
                     <div class="card-body p-4">
                         <div class="d-flex align-items-center mb-3">
-                            <span class="badge bg-warning text-dark px-3 py-2 me-2 fw-bold rounded-pill shadow-sm">🎯 TANTANGAN KUIS</span>
+                            <span class="badge bg-warning text-dark px-3 py-2 me-2 fw-bold rounded-pill shadow-sm">🎯
+                                TANTANGAN KUIS</span>
                         </div>
-                        <h5 class="fw-bold text-dark mb-4">Tag manakah yang digunakan untuk membuat daftar item yang memiliki nomor atau berurutan (Ordered List)?</h5>
+                        <h5 class="fw-bold text-dark mb-4">Tag manakah yang digunakan untuk membuat daftar item yang
+                            memiliki nomor atau berurutan (Ordered List)?</h5>
 
                         <div class="d-flex flex-column gap-3 mb-4">
                             <label class="quiz-option d-flex align-items-center shadow-sm">
-                                <input class="form-check-input me-3 flex-shrink-0" type="radio" name="quiz7" id="opsiListA" value="salah">
+                                <input class="form-check-input me-3 flex-shrink-0" type="radio" name="quiz7"
+                                    id="opsiListA" value="salah">
                                 <span>&lt;ul&gt;</span>
                             </label>
                             <label class="quiz-option d-flex align-items-center shadow-sm">
-                                <input class="form-check-input me-3 flex-shrink-0" type="radio" name="quiz7" id="opsiListB" value="benar">
+                                <input class="form-check-input me-3 flex-shrink-0" type="radio" name="quiz7"
+                                    id="opsiListB" value="benar">
                                 <span>&lt;ol&gt;</span>
                             </label>
                             <label class="quiz-option d-flex align-items-center shadow-sm">
-                                <input class="form-check-input me-3 flex-shrink-0" type="radio" name="quiz7" id="opsiListC" value="salah">
+                                <input class="form-check-input me-3 flex-shrink-0" type="radio" name="quiz7"
+                                    id="opsiListC" value="salah">
                                 <span>&lt;list&gt;</span>
                             </label>
                         </div>
 
-                        <button class="btn text-white w-100 w-md-auto px-5 py-2 fw-bold rounded-pill shadow" style="background: linear-gradient(45deg, #7b2cbf, #9d4edd);" onclick="cekJawabanLists()">
+                        <button class="btn text-white w-100 w-md-auto px-5 py-2 fw-bold rounded-pill shadow"
+                            style="background: linear-gradient(45deg, #7b2cbf, #9d4edd);" onclick="cekJawabanLists()">
                             Kirim Jawaban 🚀
                         </button>
 
@@ -178,9 +202,12 @@
                     </div>
                 </div>
 
-                <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-3 pt-4 border-top">
-                    <a href="images.html" class="btn btn-outline-secondary w-100 w-sm-auto px-4 rounded-pill">&laquo; Previous</a>
-                    <a href="tables.html" class="btn btn-primary w-100 w-sm-auto px-5 py-2 rounded-pill shadow">Next Materi &raquo;</a>
+                <div
+                    class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-3 pt-4 border-top">
+                    <a href="images.html" class="btn btn-outline-secondary w-100 w-sm-auto px-4 rounded-pill">&laquo;
+                        Previous</a>
+                    <a href="tables.html" class="btn btn-primary w-100 w-sm-auto px-5 py-2 rounded-pill shadow">Next
+                        Materi &raquo;</a>
                 </div>
             </main>
 

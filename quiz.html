@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Akbar 25 Soal HTML - Vibrant Docs</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Mengunci posisi sidebar agar FIXED (Hanya berlaku di layar desktop/md ke atas) */
+        @media (min-width: 768px) {
+            .sidebar-fixed {
+                position: fixed;
+                top: 56px;
+                bottom: 0;
+                left: 0;
+                z-index: 100;
+                padding: 24px 0 0;
+                box-shadow: 4px 0 15px rgba(0, 0, 0, 0.05);
+                background-color: #fdfdfd;
+                overflow-y: auto;
+            }
+
+            /* Memberikan margin kiri pada konten utama HANYA di desktop */
+            .main-content-area {
+                margin-left: 16.666667%;
+                padding: 40px 50px;
+            }
+        }
+
+        /* Styling default untuk HP (Layar Kecil) */
+        @media (max-width: 767.98px) {
+            .main-content-area {
+                margin-left: 0;
+                padding: 25px 15px; /* Padding lebih ramping di HP */
+            }
+        }
+
+        /* Menu Link Sidebar - Dibuat Lebih Berwarna saat Hover/Aktif */
+        .nav-link {
+            color: #5c677d;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 10px 24px;
+            border-radius: 0 100px 100px 0;
+            margin-right: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            background-color: #fff0f3;
+            color: #ff4d6d;
+            padding-left: 30px;
+        }
+
+        /* Gaya khusus menu kuis yang aktif disamakan dengan referensi kedua */
+        .nav-link.active-quiz {
+            background: linear-gradient(45deg, #ff4d6d, #ff758f) !important;
+            color: white !important;
+            box-shadow: 0 4px 12px rgba(255, 77, 109, 0.3);
+        }
+
+        /* Opsi Kuis Interaktif */
+        .quiz-option {
+            padding: 15px;
+            border: 2px solid #f0f0f0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background-color: #ffffff;
+            display: flex;
+            align-items: center;
+            width: 100%;
+        }
+
+        .quiz-option:hover {
+            border-color: #3a86ff;
+            background-color: #f0f5ff;
+        }
+
+        input[type="radio"]:checked+span {
+            font-weight: bold;
+            color: #3a86ff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-dark sticky-top shadow" style="background: linear-gradient(135deg, #3a86ff, #8338ec);">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="#">
+                <span class="badge bg-white text-primary me-2 shadow-sm">HTML</span>
+                <span class="text-white">Pedia Docs</span>
+            </a>
+            <button class="navbar-toggler d-md-none collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sidebarMenu" aria-controls="sidebarMenu" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+
+            <nav id="sidebarMenu" class="col-md-2 d-md-block bg-light sidebar-fixed collapse">
+                <div class="position-sticky pt-2">
+                    <h6 class="sidebar-heading px-4 mb-3 text-uppercase fw-bold text-primary" style="font-size: 11px; letter-spacing: 1px;">
+                        Materi HTML Dasar
+                    </h6>
+                    <ul class="nav flex-column mb-4">
+                        <li class="nav-item"><a class="nav-link" href="index.html">HTML Pendahuluan</a></li>
+                        <li class="nav-item"><a class="nav-link" href="tag.html">HTML Tag Dasar</a></li>
+                        <li class="nav-item"><a class="nav-link" href="atribut.html">HTML Atribut</a></li>
+                        <li class="nav-item"><a class="nav-link" href="formatting.html">HTML Formatting</a></li>
+                        <li class="nav-item"><a class="nav-link" href="links.html">HTML Links</a></li>
+                        <li class="nav-item"><a class="nav-link" href="images.html">HTML Images</a></li>
+                        <li class="nav-item"><a class="nav-link" href="lists.html">HTML Lists</a></li>
+                        <li class="nav-item"><a class="nav-link" href="tables.html">HTML Tables</a></li>
+                        <li class="nav-item"><a class="nav-link" href="forms.html">HTML Forms</a></li>
+                        <li class="nav-item"><a class="nav-link" href="multimedia.html">HTML Multimedia</a></li>
+                    </ul>
+
+                    <h6 class="sidebar-heading px-4 mb-3 text-uppercase fw-bold text-warning" style="font-size: 11px; letter-spacing: 1px;">
+                        🎯 Evaluasi Akhir
+                    </h6>
+                    <ul class="nav flex-column mb-4">
+                        <li class="nav-item">
+                            <a class="nav-link active-quiz" href="quiz.html">Ujian Kuis Total</a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <main class="col-md-10 main-content-area">
+
+                <h1 class="fw-extrabold text-dark mb-2" style="font-weight: 800; font-size: calc(1.375rem + 1.5vw);">Ujian Kuis Besar HTML (25 Soal)</h1>
+                <p class="fs-5 text-secondary">Evaluasi total kemampuan coding HTML kamu. Jawab semua soal untuk melihat skor akhir.</p>
+                <hr class="my-4" style="border-top: 2px solid #e0e0e0;">
+
+                <div id="hasil-skor-box" class="alert d-none rounded-4 p-4 text-center border-0 shadow mb-4"></div>
+
+                <form id="megaQuizForm">
+
+                    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+                        <h5 class="fw-bold mb-3 text-dark">1. Apa kepanjangan resmi dari istilah HTML?</h5>
+                        <div class="d-flex flex-column gap-2">
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q1" value="salah"><span>Hyperlinks and Text Markup Language</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q1" value="benar"><span>HyperText Markup Language</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q1" value="salah"><span>Home Tool Markup Language</span></label>
+                        </div>
+                    </div>
+
+                    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+                        <h5 class="fw-bold mb-3 text-dark">2. Tag manakah yang digunakan untuk membuat judul utama paling besar pada halaman web?</h5>
+                        <div class="d-flex flex-column gap-2">
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q2" value="benar"><span>&lt;h1&gt;</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q2" value="salah"><span>&lt;heading&gt;</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q2" value="salah"><span>&lt;h6&gt;</span></label>
+                        </div>
+                    </div>
+
+                    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+                        <h5 class="fw-bold mb-3 text-dark">3. Atribut elemen HTML harus selalu diletakkan di dalam...</h5>
+                        <div class="d-flex flex-column gap-2">
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q3" value="salah"><span>Tag penutup</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q3" value="benar"><span>Tag pembuka</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q3" value="salah"><span>Bagian komentar dokumen</span></label>
+                        </div>
+                    </div>
+
+                    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+                        <h5 class="fw-bold mb-3 text-dark">4. Tag manakah yang bertugas memberikan efek stabilo/sorotan kuning pada teks teks?</h5>
+                        <div class="d-flex flex-column gap-2">
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q4" value="salah"><span>&lt;strong&gt;</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q4" value="salah"><span>&lt;highlight&gt;</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q4" value="benar"><span>&lt;mark&gt;</span></label>
+                        </div>
+                    </div>
+
+                    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+                        <h5 class="fw-bold mb-3 text-dark">5. Atribut apa yang digunakan tag &lt;a&gt; untuk menyimpan alamat URL tujuan?</h5>
+                        <div class="d-flex flex-column gap-2">
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q5" value="salah"><span>link</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q5" value="benar"><span>href</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q5" value="salah"><span>src</span></label>
+                        </div>
+                    </div>
+
+                    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+                        <h5 class="fw-bold mb-3 text-dark">6. Pilih penulisan tag gambar yang benar untuk merender file visual di browser:</h5>
+                        <div class="d-flex flex-column gap-2">
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q6" value="salah"><span>&lt;image src="gambar.jpg"&gt;</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q6" value="benar"><span>&lt;img src="gambar.jpg"&gt;</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q6" value="salah"><span>&lt;img href="gambar.jpg"&gt;</span></label>
+                        </div>
+                    </div>
+
+                    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+                        <h5 class="fw-bold mb-3 text-dark">7. Tag apa yang dipakai jika ingin membuat daftar poin otomatis berbentuk nomor urut (1,2,3)?</h5>
+                        <div class="d-flex flex-column gap-2">
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q7" value="salah"><span>&lt;ul&gt;</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q7" value="benar"><span>&lt;ol&gt;</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q7" value="salah"><span>&lt;list&gt;</span></label>
+                        </div>
+                    </div>
+
+                    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+                        <h5 class="fw-bold mb-3 text-dark">8. Di dalam sebuah tabel HTML, elemen manakah yang bertugas membentuk baris baru (Table Row)?</h5>
+                        <div class="d-flex flex-column gap-2">
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q8" value="salah"><span>&lt;td&gt;</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q8" value="benar"><span>&lt;tr&gt;</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q8" value="salah"><span>&lt;th&gt;</span></label>
+                        </div>
+                    </div>
+
+                    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+                        <h5 class="fw-bold mb-3 text-dark">9. Properti input apakah yang mendefinisikan kolom teks biasa berganti format menjadi Radio Button?</h5>
+                        <div class="d-flex flex-column gap-2">
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q9" value="benar"><span>type="radio"</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q9" value="salah"><span>name="radio"</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q9" value="salah"><span>id="radio"</span></label>
+                        </div>
+                    </div>
+
+                    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+                        <h5 class="fw-bold mb-3 text-dark">10. Atribut apa yang memunculkan tombol putar, jeda, dan volume pada tag &lt;video&gt;?</h5>
+                        <div class="d-flex flex-column gap-2">
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q10" value="salah"><span>autoplay</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q10" value="salah"><span>playbar</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q10" value="benar"><span>controls</span></label>
+                        </div>
+                    </div>
+
+                    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+                        <h5 class="fw-bold mb-3 text-dark">11. Manakah di bawah ini yang merupakan contoh dari sebuah tag yang tidak memiliki tag penutup (Self-Closing Tag)?</h5>
+                        <div class="d-flex flex-column gap-2">
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q11" value="benar"><span>&lt;img&gt;</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q11" value="salah"><span>&lt;p&gt;</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q11" value="salah"><span>&lt;table&gt;</span></label>
+                        </div>
+                    </div>
+
+                    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+                        <h5 class="fw-bold mb-3 text-dark">12. Atribut 'alt' pada pemanggilan sebuah gambar berfungsi untuk...</h5>
+                        <div class="d-flex flex-column gap-2">
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q12" value="salah"><span>Mengatur tingkat kecerahan gambar</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q12" value="salah"><span>Menghubungkan gambar ke link lain</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q12" value="benar"><span>Menampilkan teks alternatif jika gambar gagal dimuat</span></label>
+                        </div>
+                    </div>
+
+                    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+                        <h5 class="fw-bold mb-3 text-dark">13. Tag manakah yang digunakan untuk membuat tulisan menjadi coret tengah (Deleted Text)?</h5>
+                        <div class="d-flex flex-column gap-2">
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q13" value="benar"><span>&lt;del&gt;</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q13" value="salah"><span>&lt;strike&gt;</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q13" value="salah"><span>&lt;cut&gt;</span></label>
+                        </div>
+                    </div>
+
+                    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+                        <h5 class="fw-bold mb-3 text-dark">14. Setiap baris item di dalam list peluru (&lt;ul&gt;) maupun list nomor (&lt;ol&gt;) harus dibungkus oleh tag...</h5>
+                        <div class="d-flex flex-column gap-2">
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q14" value="salah"><span>&lt;list-item&gt;</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q14" value="benar"><span>&lt;li&gt;</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q14" value="salah"><span>&lt;item&gt;</span></label>
+                        </div>
+                    </div>
+
+                    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+                        <h5 class="fw-bold mb-3 text-dark">15. Di dalam pembuatan tabel, isi sel data kolom biasa direpresentasikan oleh tag...</h5>
+                        <div class="d-flex flex-column gap-2">
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q15" value="benar"><span>&lt;td&gt;</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q15" value="salah"><span>&lt;th&gt;</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q15" value="salah"><span>&lt;table-data&gt;</span></label>
+                        </div>
+                    </div>
+
+                    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+                        <h5 class="fw-bold mb-3 text-dark">16. Atribut apa yang ditambahkan pada tag tautan agar link otomatis terbuka di Tab Baru browser?</h5>
+                        <div class="d-flex flex-column gap-2">
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q16" value="salah"><span>target="new"</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q16" value="benar"><span>target="_blank"</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q16" value="salah"><span>window="popup"</span></label>
+                        </div>
+                    </div>
+
+                    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+                        <h5 class="fw-bold mb-3 text-dark">17. Format audio yang paling standar dan aman didukung oleh hampir semua tipe browser internet saat ini adalah...</h5>
+                        <div class="d-flex flex-column gap-2">
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q17" value="salah"><span>.wav</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q17" value="benar"><span>.mp3</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q17" value="salah"><span>.mid</span></label>
+                        </div>
+                    </div>
+
+                    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+                        <h5 class="fw-bold mb-3 text-dark">18. Tag manakah yang digunakan secara khusus untuk membuat sebuah wadah formulir input?</h5>
+                        <div class="d-flex flex-column gap-2">
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q18" value="benar"><span>&lt;form&gt;</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q18" value="salah"><span>&lt;input-group&gt;</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q18" value="salah"><span>&lt;fieldset&gt;</span></label>
+                        </div>
+                    </div>
+
+                    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+                        <h5 class="fw-bold mb-3 text-dark">19. Karakter garis miring (/) di dalam penulisan tag HTML menandakan bahwa tag tersebut adalah...</h5>
+                        <div class="d-flex flex-column gap-2">
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q19" value="salah"><span>Tag pembuka baru</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q19" value="salah"><span>Tag ber-atribut rahasia</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q19" value="benar"><span>Tag penutup / akhir elemen</span></label>
+                        </div>
+                    </div>
+
+                    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+                        <h5 class="fw-bold mb-3 text-dark">20. Manakah elemen HTML yang digunakan untuk mencetak sebuah tulisan paragraf biasa?</h5>
+                        <div class="d-flex flex-column gap-2">
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q20" value="salah"><span>&lt;para&gt;</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q20" value="benar"><span>&lt;p&gt;</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q20" value="salah"><span>&lt;text&gt;</span></label>
+                        </div>
+                    </div>
+
+                    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+                        <h5 class="fw-bold mb-3 text-dark">21. Untuk menyisipkan judul utama kolom tabel yang tercetak tebal dan rata tengah secara otomatis, kita memakai tag...</h5>
+                        <div class="d-flex flex-column gap-2">
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q21" value="salah"><span>&lt;td&gt;</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q21" value="benar"><span>&lt;th&gt;</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q21" value="salah"><span>&lt;thead&gt;</span></label>
+                        </div>
+                    </div>
+
+                    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+                        <h5 class="fw-bold mb-3 text-dark">22. Elemen koding untuk memanggil sub-sumber file media di dalam elemen &lt;video&gt; atau &lt;audio&gt; adalah...</h5>
+                        <div class="d-flex flex-column gap-2">
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q22" value="salah"><span>&lt;media&gt;</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q22" value="salah"><span>&lt;src&gt;</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q22" value="benar"><span>&lt;source&gt;</span></label>
+                        </div>
+                    </div>
+
+                    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+                        <h5 class="fw-bold mb-3 text-dark">23. Tombol tipe apakah yang bertugas mengirim seluruh rekapan data isian formulir ke backend server?</h5>
+                        <div class="d-flex flex-column gap-2">
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q23" value="benar"><span>type="submit"</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q23" value="salah"><span>type="button"</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q23" value="salah"><span>type="send"</span></label>
+                        </div>
+                    </div>
+
+                    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+                        <h5 class="fw-bold mb-3 text-dark">24. Tag manakah yang digunakan untuk mencetak tulisan berformat miring (Italic)?</h5>
+                        <div class="d-flex flex-column gap-2">
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q24" value="benar"><span>&lt;i&gt;</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q24" value="salah"><span>&lt;em-text&gt;</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q24" value="salah"><span>&lt;italic&gt;</span></label>
+                        </div>
+                    </div>
+
+                    <div class="card border-0 shadow-sm rounded-4 p-4 mb-5">
+                        <h5 class="fw-bold mb-3 text-dark">25. Jenis list manakah yang menghasilkan tanda peluru atau bullet points bundar (tidak berurutan)?</h5>
+                        <div class="d-flex flex-column gap-2">
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q25" value="benar"><span>&lt;ul&gt;</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q25" value="salah"><span>&lt;ol&gt;</span></label>
+                            <label class="quiz-option shadow-sm"><input class="form-check-input me-3 flex-shrink-0" type="radio" name="q25" value="salah"><span>&lt;bullet&gt;</span></label>
+                        </div>
+                    </div>
+
+                    <div class="text-center mb-5">
+                        <button type="button" class="btn text-white w-100 w-md-auto px-5 py-3 fw-bold rounded-pill shadow-lg fs-5" style="background: linear-gradient(45deg, #ff758f, #ff4d6d);" onclick="hitungKuisAkbar()">
+                            Selesai & Serahkan Ujian 🎯
+                        </button>
+                    </div>
+
+                </form>
+            </main>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function hitungKuisAkbar() {
+            let skor = 0;
+            const totalSoal = 25;
+            let semuaTerisi = true;
+
+            for (let i = 1; i <= totalSoal; i++) {
+                const pilihan = document.querySelector(`input[name="q${i}"]:checked`);
+
+                if (!pilihan) {
+                    semuaTerisi = false;
+                    break;
+                }
+
+                if (pilihan.value === "benar") {
+                    skor += 4;
+                }
+            }
+
+            const boxHasil = document.getElementById('hasil-skor-box');
+
+            if (!semuaTerisi) {
+                boxHasil.className = "alert alert-warning rounded-4 p-4 text-center border-0 shadow mb-4 fw-bold";
+                boxHasil.innerHTML = "⚠️ Ada pertanyaan yang belum kamu jawab! Yuk cek kembali dari nomor 1 sampai 25.";
+                boxHasil.classList.remove('d-none');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                return;
+            }
+
+            if (skor >= 70) {
+                boxHasil.className = "alert alert-success rounded-4 p-4 text-center border-0 shadow mb-4 bg-success text-white";
+                boxHasil.innerHTML = `<h2 class='fw-bold'>🎉 Luar Biasa! Nilai Kamu: ${skor} / 100</h2><p class='mb-0 fw-medium'>Selamat, kamu telah lulus Ujian Besar HTML dengan pemahaman yang sangat matang!</p>`;
+            } else {
+                boxHasil.className = "alert alert-danger rounded-4 p-4 text-center border-0 shadow mb-4 bg-danger text-white";
+                boxHasil.innerHTML = `<h2 class='fw-bold'>💪 Semangat, Jangan Menyerah! Nilai Kamu: ${skor} / 100</h2><p class='mb-0 fw-medium'>Nilai kamu masih di bawah batas kelulusan 70. Silakan ulas kembali bab materi lewat menu navigasi di samping.</p>`;
+            }
+
+            boxHasil.classList.remove('d-none');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+
+</html>
